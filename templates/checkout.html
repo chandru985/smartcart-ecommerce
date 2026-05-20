@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            SmartCart
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+            <a href="/cart">Cart</a>
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </div>
+
+    <!-- Checkout Container -->
+
+    <div class="checkout-container">
+
+        <div class="checkout-box">
+
+            <h1>Checkout</h1>
+
+            <p class="checkout-subtitle">
+                Review your order and place it securely
+            </p>
+
+            <!-- Order Items -->
+
+            <div class="checkout-items">
+
+                {% for item in cart_items %}
+
+                <div class="checkout-item">
+
+                    <div>
+
+                        <h3>{{ item[2] }}</h3>
+
+                        <p>
+                            ₹{{ item[3] }} × {{ item[4] }}
+                        </p>
+
+                    </div>
+
+                    <h3>
+                        ₹{{ item[3] * item[4] }}
+                    </h3>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- Total -->
+
+            <div class="checkout-total">
+
+                <h2>
+                    Grand Total: ₹{{ total }}
+                </h2>
+
+            </div>
+
+            <!-- Place Order Button -->
+
+            <a href="/place_order">
+
+                <button class="place-order-btn">
+                    Place Order
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

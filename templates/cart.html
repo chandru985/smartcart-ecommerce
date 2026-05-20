@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            SmartCart
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+            <a href="/profile">Profile</a>
+            <a href="/orders">Orders</a>
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </div>
+
+    <!-- Cart Section -->
+
+    <div class="cart-container">
+
+        <h1 class="cart-title">
+            Your Shopping Cart
+        </h1>
+
+        <p class="cart-subtitle">
+            Review your products before checkout
+        </p>
+
+        {% set total = 0 %}
+
+        <div class="cart-grid">
+
+            {% for item in cart_items %}
+
+            {% set total = total + (item[3] * item[4]) %}
+
+            <div class="cart-card">
+
+                <h2>{{ item[2] }}</h2>
+
+                <p>Price: ₹{{ item[3] }}</p>
+
+                <p>Quantity: {{ item[4] }}</p>
+
+                <h3>
+                    Total: ₹{{ item[3] * item[4] }}
+                </h3>
+
+                <!-- Quantity Buttons -->
+
+                <div class="cart-buttons">
+
+                    <a href="/increase/{{ item[0] }}">
+                        <button>+</button>
+                    </a>
+
+                    <a href="/decrease/{{ item[0] }}">
+                        <button>-</button>
+                    </a>
+
+                    <a href="/remove/{{ item[0] }}">
+                        <button class="remove-btn">
+                            Remove
+                        </button>
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Grand Total -->
+
+        <div class="cart-summary">
+
+            <h2>
+                Grand Total: ₹{{ total }}
+            </h2>
+
+            <a href="/checkout">
+
+                <button class="checkout-btn">
+                    Proceed to Checkout
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

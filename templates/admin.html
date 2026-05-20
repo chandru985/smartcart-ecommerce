@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            SmartCart Admin
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+            <a href="/orders">Orders</a>
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </div>
+
+    <!-- Dashboard -->
+
+    <div class="admin-container">
+
+        <h1 class="admin-title">
+            Admin Dashboard
+        </h1>
+
+        <p class="admin-subtitle">
+            Manage SmartCart Analytics & Reports
+        </p>
+
+        <!-- Dashboard Cards -->
+
+        <div class="admin-cards">
+
+            <!-- Users -->
+
+            <div class="admin-card">
+
+                <h2>Total Users</h2>
+
+                <p>{{ users }}</p>
+
+            </div>
+
+            <!-- Products -->
+
+            <div class="admin-card">
+
+                <h2>Total Products</h2>
+
+                <p>{{ products }}</p>
+
+            </div>
+
+            <!-- Orders -->
+
+            <div class="admin-card">
+
+                <h2>Total Orders</h2>
+
+                <p>{{ orders }}</p>
+
+            </div>
+
+        </div>
+
+        <!-- Quick Actions -->
+
+        <div class="quick-actions">
+
+            <a href="/">
+                <button>View Website</button>
+            </a>
+
+            <a href="/orders">
+                <button>Manage Orders</button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            SmartCart
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+            <a href="/cart">Cart</a>
+            <a href="/profile">Profile</a>
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </div>
+
+    <!-- Orders Section -->
+
+    <div class="orders-container">
+
+        <h1 class="orders-title">
+            My Orders
+        </h1>
+
+        <p class="orders-subtitle">
+            Track and manage your purchased products
+        </p>
+
+        <!-- Orders Grid -->
+
+        <div class="orders-grid">
+
+            {% for order in all_orders %}
+
+            <div class="order-card">
+
+                <h2>{{ order[1] }}</h2>
+
+                <p>
+                    Price:
+                    <span>₹{{ order[2] }}</span>
+                </p>
+
+                <p>
+                    Quantity:
+                    <span>{{ order[3] }}</span>
+                </p>
+
+                <h3>
+                    Total:
+                    ₹{{ order[4] }}
+                </h3>
+
+                <div class="order-status">
+
+                    Order Status:
+                    <span>Delivered</span>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

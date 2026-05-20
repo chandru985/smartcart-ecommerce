@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SmartCart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+    <!-- Navbar -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            SmartCart
+        </div>
+
+        <div class="nav-links">
+
+            <!-- Search Bar -->
+
+            <form action="/search"
+                  method="GET"
+                  class="search-form">
+
+                <input type="text"
+                       name="query"
+                       placeholder="Search Products">
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </form>
+
+            <!-- Theme Button -->
+
+            <button class="theme-btn"
+                    onclick="darkMode()"
+                    id="themeIcon">
+
+                🌙
+
+            </button>
+
+            <a href="/">Home</a>
+            <a href="/profile">Profile</a>
+            <a href="/cart">Cart</a>
+            <a href="/orders">Orders</a>
+            <a href="/logout">Logout</a>
+
+        </div>
+
+    </div>
+
+    <!-- Hero Section -->
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Shop Smart With SmartCart
+            </h1>
+
+            <p>
+                Discover amazing products at the best prices
+            </p>
+
+            <a href="#products">
+
+                <button>
+                    Shop Now
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Products -->
+
+    <div class="products-section" id="products">
+
+        <h1 class="section-title">
+            Featured Products
+        </h1>
+
+        <div class="products-grid">
+
+            {% for product in products %}
+
+            <div class="product-card">
+<img src="/static/images/products/iphone.jpg"
+     class="product-image"
+     alt="Product">
+                <h2>{{ product[1] }}</h2>
+
+                <p class="price">
+                    ₹{{ product[2] }}
+                </p>
+
+                <p class="description">
+                    {{ product[3] }}
+                </p>
+
+                <div class="product-buttons">
+
+                    <a href="/product/{{ product[0] }}">
+
+                        <button>
+                            View Details
+                        </button>
+
+                    </a>
+
+                    <a href="/add_to_cart/{{ product[0] }}">
+
+                        <button class="cart-btn">
+                            Add to Cart
+                        </button>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <h2>SmartCart</h2>
+
+        <p>
+            © 2026 All Rights Reserved
+        </p>
+
+    </footer>
+
+    <!-- Dark Mode Script -->
+
+    <script>
+
+    function darkMode(){
+
+        document.body.classList.toggle("dark-mode");
+
+        let themeIcon =
+            document.getElementById("themeIcon");
+
+        if(document.body.classList.contains("dark-mode")){
+
+            themeIcon.innerHTML = "☀️";
+
+        }
+        else{
+
+            themeIcon.innerHTML = "🌙";
+
+        }
+    }
+
+    </script>
+
+</body>
+</html>

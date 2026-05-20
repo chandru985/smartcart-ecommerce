@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Product Details</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+    <div class="products">
+
+        <div class="product-card">
+
+            <img src="{{ product[3] }}" alt="Product">
+
+            <h2>{{ product[1] }}</h2>
+
+            <p>₹{{ product[2] }}</p>
+
+            <p>{{ product[4] }}</p>
+
+            <a href="/add_to_cart/{{ product[0] }}">
+                <button>Add to Cart</button>
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
